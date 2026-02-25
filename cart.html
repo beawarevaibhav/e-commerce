@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+</head>
+<body>
+
+<h2>Your Cart Items</h2>
+
+<div id="cart-items"></div>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const container = document.getElementById("cart-items");
+
+    if(cart.length === 0){
+        container.innerHTML = "<p>Cart is empty</p>";
+    } else {
+        cart.forEach(item => {
+            const p = document.createElement("p");
+            p.innerText = item;
+            container.appendChild(p);
+        });
+    }
+</script>
+
+</body>
+</html>
